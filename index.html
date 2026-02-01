@@ -1,0 +1,465 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For MARU 💖</title>
+
+  <style>
+    :root{
+      --deep:#c9184a;
+      --pink:#ff5fa2;
+    }
+
+    * { box-sizing: border-box; }
+
+    body{
+      margin:0;
+      height:100vh;
+      overflow:hidden;
+      font-family: Arial, Helvetica, sans-serif;
+      background:
+        linear-gradient(rgba(255,214,232,0.88), rgba(255,214,232,0.88)),
+        url("https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=1600&q=60");
+      background-size: cover;
+      background-position:center;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      padding: 18px;
+    }
+
+    /* FULL CARD (no white) */
+    .frame{
+      width:min(980px, 100%);
+      max-height: 92vh;
+      overflow:auto;
+      padding: 34px 22px 28px;
+      border-radius: 28px;
+      background: linear-gradient(135deg, #c9184a, #ff5fa2);
+      box-shadow: 0 25px 60px rgba(201,24,74,0.35);
+      border: 2px solid rgba(255,255,255,0.4);
+      position:relative;
+      z-index: 5;
+    }
+
+    .frame::-webkit-scrollbar { width: 8px; }
+    .frame::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.25); border-radius: 999px; }
+
+    /* MARU title gradient */
+    .maru{
+      font-weight: 900;
+      letter-spacing: 2px;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      margin: 4px 0 10px;
+
+      background: linear-gradient(90deg, #fff0f5, #ffd166);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+
+      text-shadow: 0 4px 10px rgba(0,0,0,0.30);
+    }
+
+    .question{
+      font-weight: 900;
+      font-size: clamp(1.6rem, 3.8vw, 2.8rem);
+      margin: 10px 0 18px;
+
+      color: #fff0f5;
+      text-shadow: 0 4px 10px rgba(0,0,0,0.35);
+    }
+
+    /* Button area */
+    .buttonsWrap{
+      position: relative;
+      width: min(520px, 92vw);
+      height: 170px;
+      margin: 0 auto;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap: 18px;
+    }
+
+    button{
+      font-weight: 900;
+      font-size: 1.25rem;
+      padding: 0;
+      border: none;
+      border-radius: 999px;
+      cursor:pointer;
+      transition: transform .2s ease, box-shadow .2s ease, opacity .2s ease;
+      user-select:none;
+      -webkit-tap-highlight-color: transparent;
+      text-shadow: none;
+
+      width: 190px;
+      height: 56px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    #yesBtn{
+      background: rgba(255,255,255,0.92);
+      color: #111;
+      box-shadow: 0 14px 30px rgba(0,0,0,0.18);
+      position: relative;
+      z-index: 3; /* always above NO */
+    }
+    #yesBtn:hover{ transform: scale(1.06); }
+    #yesBtn:active{ transform: scale(0.98); }
+
+    #noBtn{
+      background: rgba(255,255,255,0.92);
+      color: #111;
+      border: 1px solid rgba(0,0,0,0.08);
+      position:absolute;
+      right: 0;
+      z-index: 2;
+      box-shadow: 0 12px 26px rgba(0,0,0,0.12);
+    }
+
+    /* Love letter */
+    .message{
+      display:none;
+      margin: 18px auto 0;
+      max-width: 820px;
+      font-size: 1.15rem;
+      font-weight: 800;
+      line-height: 1.7;
+
+      color: #ffffff;
+      text-shadow: 0 2px 6px rgba(0,0,0,0.25);
+    }
+
+    .signature{
+      margin-top: 10px;
+      font-weight: 900;
+      color: #ffe3ec;
+      text-shadow: 0 2px 6px rgba(0,0,0,0.25);
+    }
+
+    .forever{
+      margin-top: 8px;
+      font-weight: 900;
+      color: #ffe3ec;
+      letter-spacing: 1px;
+      text-shadow: 0 2px 6px rgba(0,0,0,0.25);
+    }
+
+    /* Couple photo */
+    .photoWrap{
+      display:none;
+      margin: 18px auto 0;
+      max-width: 560px;
+    }
+    .photoWrap img{
+      width: 100%;
+      border-radius: 22px;
+      box-shadow: 0 16px 40px rgba(0,0,0,0.22);
+      border: 4px solid rgba(255,255,255,0.85);
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    .photoFadeIn{
+      animation: fadeUp 0.9s ease forwards;
+    }
+
+    /* Surprise */
+    .surpriseArea{
+      display:none;
+      margin-top: 18px;
+    }
+    #surpriseBtn{
+      background: rgba(255,255,255,0.92);
+      border: 2px solid rgba(255,255,255,0.55);
+      color: #111;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.14);
+    }
+    #surpriseBtn:hover{ transform: scale(1.06); }
+
+    .giftBox{
+      display:none;
+      margin-top: 18px;
+      padding: 18px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.35);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+    }
+
+    .giftTitle{
+      font-size: 1.2rem;
+      font-weight: 900;
+      color: #fff0f5;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.30);
+      margin-bottom: 10px;
+    }
+
+    .flowerStack{
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      margin-top: 12px;
+    }
+
+    .flowerImg{
+      width: 100%;
+      border-radius: 20px;
+      box-shadow: 0 16px 40px rgba(0,0,0,0.22);
+      border: 3px solid rgba(255,255,255,0.85);
+      opacity: 0;
+      transform: translateY(10px);
+    }
+
+    .fadeIn{
+      animation: fadeUp 0.9s ease forwards;
+    }
+    @keyframes fadeUp{
+      to{
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Floating hearts & petals */
+    .floaty{
+      position: fixed;
+      bottom: -60px;
+      z-index: 1;
+      opacity: 0.95;
+      animation: floatUp linear forwards;
+      pointer-events:none;
+      filter: drop-shadow(0 10px 18px rgba(0,0,0,0.12));
+    }
+    @keyframes floatUp{
+      from { transform: translateY(0) rotate(0deg) scale(1); opacity: 1; }
+      to   { transform: translateY(-130vh) rotate(25deg) scale(1.4); opacity: 0; }
+    }
+
+    /* Confetti */
+    .confetti{
+      position:fixed;
+      top:-12px;
+      width:10px;
+      height:14px;
+      border-radius:3px;
+      z-index: 20;
+      animation: fall linear forwards;
+      pointer-events:none;
+    }
+    @keyframes fall{
+      to{ transform: translateY(120vh) rotate(420deg); opacity: 0; }
+    }
+
+    @media (max-width: 600px){
+      .frame{ padding: 26px 16px; border-radius: 22px; }
+      .buttonsWrap{ height: 190px; width: min(520px, 95vw); }
+      button{ font-size: 1.12rem; padding: 14px 28px; }
+      .message{ font-size: 1.05rem; }
+    }
+  </style>
+</head>
+
+<body>
+  <audio id="bgMusic" autoplay loop>
+    <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_9c0bff9c9b.mp3?filename=romantic-piano-112191.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="frame" id="frame">
+    <div class="maru">MARU 💖</div>
+
+    <div class="question" id="questionText">Would you be my Valentine?</div>
+
+    <div class="buttonsWrap" id="buttonsWrap">
+      <button id="yesBtn">YES 💞</button>
+      <button id="noBtn">NO 😏</button>
+    </div>
+
+    <div class="message" id="loveMessage">
+      My dearest <span style="color:#ffd166;">MARU</span>,<br><br>
+      You are my favorite person, my comfort, and the place my heart feels most at home.
+      Every moment with you means more to me than I can explain.<br><br>
+      I choose you today, tomorrow, and always. 💖
+      <div class="signature"> Your Love DURRA 🫶</div>
+      <div class="forever">Forever Yours</div>
+    </div>
+
+    <div class="photoWrap" id="photoWrap">
+      <img id="usPhoto" src="My BABY.jpeg" alt="Us together 💖">
+    </div>
+
+    <div class="surpriseArea" id="surpriseArea">
+      <button id="surpriseBtn">Secret Surprise 🎁</button>
+
+      <div class="giftBox" id="giftBox">
+        <div class="giftTitle">For you, MARU (wish I could give it to you in person😭) 🤍</div>
+
+        <div class="flowerStack">
+          <img class="flowerImg" id="f1" src="Roses Bouquet.jpg" alt="Roses bouquet">
+          <img class="flowerImg" id="f2" src="Lillies Flowers.webp" alt="Lilies">
+          <img class="flowerImg" id="f3" src="Jasmine flowers.avif" alt="Jasmine">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const wrap = document.getElementById("buttonsWrap");
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn  = document.getElementById("noBtn");
+
+    const questionText = document.getElementById("questionText");
+    const loveMessage  = document.getElementById("loveMessage");
+    const photoWrap    = document.getElementById("photoWrap");
+    const usPhoto      = document.getElementById("usPhoto");
+
+    const surpriseArea = document.getElementById("surpriseArea");
+    const surpriseBtn  = document.getElementById("surpriseBtn");
+    const giftBox      = document.getElementById("giftBox");
+
+    const f1 = document.getElementById("f1");
+    const f2 = document.getElementById("f2");
+    const f3 = document.getElementById("f3");
+
+    // NO gets desperate (optional text changes)
+    const noTexts = [
+      "NO 😏","Nope 🙈","Try again 😌","Be serious 😤","MARU pls 😭",
+      "Okay stop 😳","You’re lying 😂","Press YES Nigga 💖"
+    ];
+    let noCount = 0;
+
+   function runAway(){
+  noCount++;
+
+  // After 10 tries → NO disappears forever
+  if (noCount >= 10) {
+    noBtn.style.opacity = "0";
+    noBtn.style.pointerEvents = "none";
+    noBtn.style.transform = "scale(0.5)";
+    setTimeout(() => {
+      noBtn.style.display = "none";
+    }, 300);
+    return;
+  }
+
+  noBtn.textContent = noTexts[Math.min(noCount, noTexts.length-1)];
+
+  const pad = 10;
+  const wrapRect = wrap.getBoundingClientRect();
+  const yesRect  = yesBtn.getBoundingClientRect();
+
+  const maxX = wrap.clientWidth  - noBtn.offsetWidth  - pad;
+  const maxY = wrap.clientHeight - noBtn.offsetHeight - pad;
+
+  const safe = 40;
+  const yesCenterX = (yesRect.left - wrapRect.left) + yesRect.width / 2;
+  const yesCenterY = (yesRect.top  - wrapRect.top)  + yesRect.height / 2;
+
+  let x, y, tries = 0;
+
+  do{
+    x = pad + Math.random() * maxX;
+    y = pad + Math.random() * maxY;
+
+    const noCenterX = x + noBtn.offsetWidth / 2;
+    const noCenterY = y + noBtn.offsetHeight / 2;
+
+    const dx = noCenterX - yesCenterX;
+    const dy = noCenterY - yesCenterY;
+    const dist = Math.sqrt(dx*dx + dy*dy);
+
+    tries++;
+    if (dist > (yesRect.width/2 + noBtn.offsetWidth/2 + safe)) break;
+  } while (tries < 40);
+
+  noBtn.style.left = x + "px";
+  noBtn.style.top  = y + "px";
+}
+
+
+    // Make NO impossible to click
+    noBtn.addEventListener("mouseenter", runAway);
+    noBtn.addEventListener("pointerdown", (e)=>{ e.preventDefault(); runAway(); });
+    noBtn.addEventListener("click", (e)=>{ e.preventDefault(); runAway(); });
+    noBtn.addEventListener("touchstart", (e)=>{ e.preventDefault(); runAway(); }, {passive:false});
+
+    // YES flow
+    yesBtn.addEventListener("click", ()=>{
+      questionText.style.display = "none";
+      wrap.style.display = "none";
+
+      loveMessage.style.display = "block";
+      photoWrap.style.display = "block";
+      surpriseArea.style.display = "block";
+
+      usPhoto.classList.add("photoFadeIn");
+
+      confettiBurst(90);
+      heartBurst(18);
+
+      // try play music on mobile
+      const music = document.getElementById("bgMusic");
+      music.play().catch(()=>{});
+    });
+
+    // Surprise flow
+    surpriseBtn.addEventListener("click", ()=>{
+      giftBox.style.display = "block";
+      surpriseBtn.style.display = "none";
+
+      f1.classList.add("fadeIn"); f1.style.animationDelay = "0.1s";
+      f2.classList.add("fadeIn"); f2.style.animationDelay = "0.5s";
+      f3.classList.add("fadeIn"); f3.style.animationDelay = "0.9s";
+
+      confettiBurst(70);
+      heartBurst(14);
+    });
+
+    // Floating hearts + petals
+    const floatIcons = ["💖","💕","💗","🌸","🌺","🌷"];
+    setInterval(()=>{
+      const el = document.createElement("div");
+      el.className = "floaty";
+      el.textContent = floatIcons[Math.floor(Math.random()*floatIcons.length)];
+      el.style.left = Math.random()*100 + "vw";
+      el.style.fontSize = (Math.random()*22 + 34) + "px";
+      el.style.animationDuration = (Math.random()*3 + 6) + "s";
+      document.body.appendChild(el);
+      setTimeout(()=> el.remove(), 9000);
+    }, 380);
+
+    function confettiBurst(count){
+      for(let i=0;i<count;i++){
+        const c = document.createElement("div");
+        c.className = "confetti";
+        c.style.left = Math.random()*100 + "vw";
+        c.style.opacity = Math.random()*0.6 + 0.4;
+        c.style.animationDuration = (Math.random()*1.6 + 2.2) + "s";
+        c.style.background = `hsl(${Math.random()*360}, 85%, 60%)`;
+        document.body.appendChild(c);
+        setTimeout(()=> c.remove(), 5000);
+      }
+    }
+
+    function heartBurst(count){
+      for(let i=0;i<count;i++){
+        const h = document.createElement("div");
+        h.className = "floaty";
+        h.textContent = "💖";
+        h.style.left = (50 + (Math.random()*20 - 10)) + "vw";
+        h.style.bottom = "20vh";
+        h.style.fontSize = (Math.random()*18 + 42) + "px";
+        h.style.animationDuration = (Math.random()*1.5 + 2.5) + "s";
+        document.body.appendChild(h);
+        setTimeout(()=> h.remove(), 4000);
+      }
+    }
+  </script>
+</body>
+</html>
